@@ -114,3 +114,7 @@
 .pprev.on{opacity:1;scale:1}
 @media (hover:hover) and (pointer:fine){.plist li{cursor:default}.plist li:hover h3{color:var(--red)}.plist h3{transition:color .3s}}
 @media (hover:none),(pointer:coarse){.pprev{display:none}.plist li{grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);column-gap:16px}.plist .pth{display:block;grid-row:1/4;width:96px;aspect-ratio:1;object-fit:cover;align-self:start}.plist h3{grid-column:2/-1}.plist span:last-child{grid-column:2/-1}}
+
+/* contact page: footer without the survey block */
+.ct-min{padding-top:0}
+.ct-min .fnav{margin-top:0}

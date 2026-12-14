@@ -41,6 +41,15 @@ def footer(cta=True, **kw):
     return FOOT + '<div class="mbar" id="mbar"><a class="c" href="tel:+35725865000">Call</a><a class="q" href="#form">Book a free site survey</a></div>'
 
 def page(fn, title, desc, cur, body, cta=True, **kw):
+    foot = footer(cta, **kw)
+    if fn == 'contact.html':
+        # the contact page has its own enquiry form, so drop the footer survey block
+        a = foot.index('<div class="ctg">')
+        b = foot.index('<nav class="fnav"')
+        foot = foot[:a] + foot[b:]
+        foot = foot.replace('<footer class="ct dk" id="contact">', '<footer class="ct dk ct-min" id="contact">')
+        body = body.replace('href="#form"', 'href="#enquiry"')
+        foot = foot.replace('href="#form"', 'href="#enquiry"')
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,11 +66,11 @@ def page(fn, title, desc, cur, body, cta=True, **kw):
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-{header(cur)}
+{header(cur).replace('href="#form"', 'href="#enquiry"') if fn == 'contact.html' else header(cur)}
 <main>
 {body}
 </main>
-{footer(cta, **kw)}
+{foot}
 <script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script><script src="js/site.js"></script><script src="js/cro.js"></script>
 </body>
 </html>'''
