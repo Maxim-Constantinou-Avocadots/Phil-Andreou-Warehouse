@@ -4,3 +4,4 @@ gen/            export-ignore
 README.md       export-ignore
 .github/        export-ignore
 .gitattributes  export-ignore
+wix.config.json export-ignore

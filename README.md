@@ -7,8 +7,8 @@ Static multi-page site for Phil Andreou Warehouse & Shelving Solution Providers.
 
 ## Publishing to Wix
 
-The live site is a Wix Headless site (ID `8a0d282a-345c-4751-8c26-6b50355e9964`). The flow is: change the code here, push to `main`, then the site is published to Wix.
+The live site is a Wix Headless site (ID `8a0d282a-345c-4751-8c26-6b50355e9964`, linked in `wix.config.json`). The flow is: change the code here, push to `main`, and GitHub Actions publishes it to Wix.
 
-- What gets published is `git archive HEAD`: everything in the repo except the paths marked `export-ignore` in `.gitattributes` (`gen/`, this README, `.github/`).
-- `.github/workflows/deploy-wix.yml` uploads that file set to Wix on every push to `main`, once the `WIX_API_KEY` secret and `WIX_ACCOUNT_ID` variable are set. Without them the job skips and Claude publishes through the Wix connector after each push.
-- Keep the whole published site under 20 MiB (Wix's limit for static uploads).
+- What gets published is `git archive HEAD`: everything in the repo except the paths marked `export-ignore` in `.gitattributes` (`gen/`, this README, `.github/`, `wix.config.json`).
+- `.github/workflows/deploy-wix.yml` unpacks that into `dist/` and runs `wix release` with the Wix CLI on every push to `main` (or by hand from the Actions tab). It needs the repository secret `WIX_API_KEY`, a key from the Wix API Keys Manager with access to this site; without it the job skips.
+- A release can hold at most 5,000 static files.
