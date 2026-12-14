@@ -63,8 +63,8 @@ if(needsEl){
  const mag=$('#mag');
  if(mag)mag.addEventListener('pointermove',e=>{const r=mag.getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;mag.style.transform=`translate(${x*.3}px,${y*.3}px)`;mag.firstChild.style.transform=`translate(${x*.12}px,${y*.12}px)`});
  if(mag)mag.addEventListener('pointerleave',()=>{mag.style.transition='transform .8s cubic-bezier(.22,1,.36,1),background .4s';mag.style.transform='';mag.firstChild.style.transform='';setTimeout(()=>mag.style.transition='',800)});
- let st=1;const fs=$$('.ct .fs'),tabs=$$('.ct .fst span'),err=$('#err'),bk=$('#fBack');
- const go=n=>{st=n;fs.forEach(f=>f.classList.toggle('on',+f.dataset.f===n));tabs.forEach(t=>t.classList.toggle('on',+t.dataset.i<=n));bk.hidden=n===1||n===4;err.textContent='';$('#fNt').textContent=n===3?'Book a free site survey':n===2?'Next: your details':'Next: your site';$('#fnv').style.display=n===4?'none':'flex'};
+ let st=1;const fs=$$('#form .fs'),tabs=$$('#form .fst span'),err=$('#err'),bk=$('#fBack');
+ const go=n=>{st=n;fs.forEach(f=>f.classList.toggle('on',+f.dataset.f===n));tabs.forEach(t=>t.classList.toggle('on',+t.dataset.i<=n));bk.hidden=n===1||n===4;err.textContent='';$('#fNt').textContent=n===3?'Book a free site survey':n===2?'Next: your details':'Next: your space';$('#fnv').style.display=n===4?'none':'flex'};
  $('#form').addEventListener('submit',e=>{e.preventDefault();
   if(st===1&&!$$('#needs input:checked').length){err.textContent='Choose at least one so we send the right engineer.';return}
   if(st===3){const nm=$('#fName').value.trim(),tel=$('#fTel').value.trim(),em=$('#fMail').value.trim();if(!nm){err.textContent='Please add your name.';$('#fName').focus();return}if(!tel&&!/^\S+@\S+\.\S+$/.test(em)){err.textContent='Add a phone number or a valid email.';$('#fTel').focus();return}{const d=new Date();do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);$('#okT').textContent=`Thanks, ${nm.split(' ')[0]}.`;$('#okP').textContent=`An engineer will call you by ${d.toLocaleDateString('en-GB',{weekday:'long'})} to book your survey.`}}
@@ -105,4 +105,16 @@ else{
 }
 $$('[data-c]').forEach(c=>{if(!HASG||RM)c.textContent=(+c.dataset.c).toLocaleString('en-GB')});
 navState(scrollY);
+/* contact page enquiry form */
+const ef=$('#eform');
+if(ef){
+ const er=$('#eErr');
+ ef.addEventListener('submit',e=>{e.preventDefault();er.textContent='';
+  const nm=$('#eName').value.trim(),tel=$('#eTel').value.trim(),em=$('#eMail').value.trim();
+  if(!nm){er.textContent='Please add your name.';$('#eName').focus();return}
+  if(!tel&&!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Add a phone number or a valid email.';$('#eTel').focus();return}
+  if(!$('#eOk').checked){er.textContent='Please accept the privacy policy so we can reply.';$('#eOk').focus();return}
+  $$('#eform fieldset').forEach(f=>f.classList.toggle('on',false));$('#enav').style.display='none';
+  $('#eT').textContent=`Thanks, ${nm.split(' ')[0]}.`;const d=$('#eDone');d.classList.add('on');d.focus()});
+}
 }

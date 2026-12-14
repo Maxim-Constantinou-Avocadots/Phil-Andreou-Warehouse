@@ -80,3 +80,28 @@
 .ct .fmark b{padding-right:.09em;padding-left:.01em}
 .ct .fmark{container-type:inline-size}
 .ct .fmark b{font-size:15.2cqw!important}
+
+/* contact page enquiry block: same look as the footer survey form */
+.ctc{padding:clamp(90px,10vw,150px) 0}
+.ctc .frm{display:grid;gap:34px}
+.ctc .frm .fs.on{margin-bottom:0}
+.ctc .frm .fnv{margin-top:0}
+.ctc .frm .f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctc .chk{color:#8b8e93}.ctc .chk a{color:#fff}
+.ctc .cinf a{color:#fff;text-decoration:none}
+.ctc .cinf a:hover{color:var(--red)}
+.ctc .cmore{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:15px}
+.ctc .cmore a{color:#d9dadc}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.ctc .frm .f2{grid-template-columns:minmax(0,1fr)}}
+
+/* projects page: plain list of client work, nothing clickable */
+.plh,.plist li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2.4fr) minmax(0,2.4fr) minmax(0,2.2fr);gap:20px;align-items:baseline}
+.plh{font-size:13px;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.plist{list-style:none;margin:0 0 30px;padding:0}
+.plist li{padding:clamp(20px,2.2vw,30px) 0;border-bottom:1px solid var(--line)}
+.plist h3{font-size:clamp(28px,3.2vw,56px);line-height:.95}
+.plist span{font-size:16px;color:var(--ink)}
+@media (max-width:760px){.plh{display:none}.plist li{grid-template-columns:1fr 1fr;row-gap:8px}.plist h3{grid-column:1/-1}.plist span::before{content:attr(data-h);display:block;font-size:12px;color:var(--mute)}.plist span:last-child{grid-column:1/-1}}
+.ctc .err:empty{display:none}
+.ctc .frm{gap:30px}

@@ -83,7 +83,9 @@ for _c in CATS:
 def phero(crumbs, tl, lede='', acts='', dark=True, im=None, facts=None):
     cr = '<a href="index.html">Home</a>' + ''.join(f'<span><a href="{h}">{t}</a></span>' if h else f'<span>{t}</span>' for h, t in crumbs)
     key = crumbs[-1][1]
-    if acts and key not in ('Careers',):
+    if acts and key == 'Contact':
+        acts = btn('#enquiry', 'Send an enquiry') + telbtn()
+    elif acts and key not in ('Careers',):
         acts = btn('#form', 'Book a free site survey') + telbtn()
     proof = PROOF if acts and key not in ('Careers',) else ''
     if im is None and key in HEROS:
@@ -152,16 +154,11 @@ page('services.html', 'Services', 'Services of a warehouse storage company in Cy
 <section class="sec tight"><div class="wrap"><div class="flt" style="margin-bottom:20px">{''.join(f'<a class="btn b-ln np" style="height:44px;font-size:15px" href="#{s}">{t}</a>' for s, t, *_ in SERVICES)}</div>{svc}</div></section>''')
 
 # ---------- projects
-cats_used = []
-for p in PROJECTS:
-    if p[1] not in [c[0] for c in cats_used]:
-        cats_used.append((p[1], p[2]))
-fb = f'<button type="button" class="on" data-k="all" aria-pressed="true">All<i>{len(PROJECTS)}</i></button>' + ''.join(f'<button type="button" data-k="{k}" aria-pressed="false">{n}<i>{sum(1 for p in PROJECTS if p[1] == k)}</i></button>' for k, n in cats_used)
-pj = ''.join(f'''<a class="pj {w}" data-k="{k}" href="#form"><div class="ph" data-clip><img src="{img(im)}" alt="{E(t)}" loading="lazy"><span class="tagp">{n}</span></div><div class="meta"><span>{sec}</span><span>{loc}</span></div><h3>{t}</h3></a>''' for t, k, n, sec, loc, im, w in PROJECTS)
-page('projects.html', 'Projects', 'Portfolio of warehouse racking, mezzanine, shelving and cantilever projects across Cyprus, filterable by system type.', 'projects.html',
- phero([(None, 'Projects')], ['Built across', 'Cyprus<span class="r">.</span>'], 'Distribution centres, cold stores, merchants and stock rooms. Filter by system to see work like yours.', btn('#form', 'Start your project') + telbtn()) +
- f'''<section class="sec tight"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><div class="flt" id="flt" role="group" aria-label="Filter projects">{fb}</div><p class="mute" style="font-size:14px"><span id="pjCount">{len(PROJECTS)}</span> projects · Sample projects, replace before launch</p></div>
-<div class="pjg">{pj}</div></div></section>''')
+pl = ''.join(f'<li><h3>{t}</h3><span data-h="System">{n}</span><span data-h="Sector">{sec}</span><span data-h="Location">{loc}</span></li>' for t, k, n, sec, loc, im, w in PROJECTS)
+page('projects.html', 'Projects', 'Warehouse racking, mezzanine, shelving and cantilever projects installed for clients across Cyprus.', 'projects.html',
+ phero([(None, 'Projects')], ['Built across', 'Cyprus<span class="r">.</span>'], 'Distribution centres, cold stores, merchants and stock rooms. A selection of the systems we have surveyed, supplied and installed for our clients.', btn('#form', 'Start your project') + telbtn()) +
+ f'''<section class="sec tight"><div class="wrap"><div class="plh" aria-hidden="true"><span>Project</span><span>System</span><span>Sector</span><span>Location</span></div>
+<ul class="plist" data-rv>{pl}</ul><p class="pnote">Sample projects for layout. Replace with real client work before launch.</p></div></section>''')
 
 # ---------- news
 f0 = POSTS[0]
@@ -204,16 +201,29 @@ page('stores.html', 'Our stores', 'Store and office locations of a warehouse rac
 # ---------- contact
 needs = ['Pallet racking', 'Mezzanine floor', 'Shelving', 'Cantilever', 'Drive-in', 'Inspection', 'Something else']
 chips = ''.join(f'<label><input type="checkbox" name="need" value="{n}"><span>{n}</span></label>' for n in needs)
+areas = ''.join(f'<option>{x}</option>' for x in ['Limassol', 'Nicosia', 'Larnaca', 'Paphos', 'Famagusta'])
 page('contact.html', 'Contact us', 'Contact page for a warehouse storage company in Cyprus: enquiry form for site surveys and quotes, phone, email, address and opening hours.', 'contact.html',
- phero([(None, 'Contact')], ['Let’s talk', 'storage<span class="r">.</span>'], 'Tell us what you store and where. An engineer replies within one working day.', btn('#form', 'Send an enquiry') + telbtn()) +
- f'''<section class="sec" id="enquiry"><div class="wrap g12">
-<div class="sp-l" style="grid-column:1/6;display:grid;gap:34px;align-content:start">
-<h2 class="h2">{L('Visit, call', 'or write<span class="r">.</span>')}</h2>
-<p class="lede">Our Ypsonas base has systems on show, stock for collection and the engineers who design your layout. Call ahead and we will have someone free to walk you round.</p><div style="display:flex;gap:12px;flex-wrap:wrap">{btn('stores.html', 'Opening hours and directions')}</div>
-<p class="mute" style="font-size:15px">Looking for a job with us? See <a class="ul" href="careers.html" style="color:var(--ink)">careers</a>.</p>
+ phero([(None, 'Contact')], ['Let’s talk', 'storage<span class="r">.</span>'], 'Tell us what you store and where. An engineer replies within one working day.', 'x') +
+ f'''<section class="ct dk ctc" id="enquiry"><div class="wrap"><div class="ctg">
+<div class="cleft">
+<h2 class="cth">{L('Send an', 'enquiry<span class="r">.</span>')}</h2>
+<p class="clede">Questions, quotes, spare parts or a site visit. Write to us here and the right person replies within one working day.</p>
+<ul class="nxt cinf"><li><small>Phone</small><span><a href="tel:+35725865000">+357 25 865 000</a></span></li><li><small>Email</small><span><a href="mailto:info@phil-andreou.com">info@phil-andreou.com</a></span></li><li><small>Visit</small><span>4 Alpeon Street, Ayios Sylas Industrial Area, 4193 Ypsonas, Limassol</span></li><li><small>Hours</small><span>Monday to Friday, 08:00 to 17:00</span></li></ul>
+<p class="cmore"><a class="ul" href="stores.html">Opening hours and directions</a><a class="ul" href="careers.html">Looking for a job? See careers</a></p>
 </div>
-<div style="grid-column:7/13"><div class="ph" data-clip style="aspect-ratio:4/5"><img src="{img('mezz')}" alt="Mezzanine floor in a stocked warehouse" loading="lazy"></div></div>
-</div></section>''')
+<form class="frm" id="eform" novalidate>
+<fieldset class="fs on"><legend>What is it about?</legend><div class="chips">{chips}</div></fieldset>
+<fieldset class="fs on"><legend class="sr">Your details</legend>
+<div class="f2"><div class="fld"><label for="eName">Name</label><input id="eName" autocomplete="name"></div><div class="fld"><label for="eCo">Company</label><input id="eCo" autocomplete="organization"></div></div>
+<div class="f2"><div class="fld"><label for="eTel">Phone</label><input id="eTel" type="tel" autocomplete="tel"></div><div class="fld"><label for="eMail">Email</label><input id="eMail" type="email" autocomplete="email"></div></div>
+<div class="fld"><label for="eLoc">Where is the site?</label><select id="eLoc">{areas}<option>Outside Cyprus</option></select></div>
+<div class="fld"><label for="eMsg">Your message</label><textarea id="eMsg" placeholder="What you store, the size of the space, any deadlines"></textarea></div>
+<label class="chk"><input type="checkbox" id="eOk"><span>I agree to Phil Andreou contacting me about this enquiry, as described in the <a class="ul" href="privacy.html">privacy policy</a>.</span></label></fieldset>
+<div class="fs ok" id="eDone" tabindex="-1"><h3 id="eT">Enquiry received.</h3><p id="eP">We will reply within one working day.</p><p class="mono" style="margin-top:20px;font-size:11px">Design preview: the form is not connected, nothing was sent.</p></div>
+<p class="err" id="eErr" role="alert"></p>
+<div class="fnv" id="enav"><span class="fnote">We reply within 1 working day.</span><button class="btn b-red" type="submit">Send enquiry<span class="o">{AR}</span></button></div>
+</form>
+</div></div></section>''')
 
 # ---------- careers
 jobs = accordion([(t, f'{d} · {loc} · {ty}', f'<p>{s}</p><ul class="feat">' + ''.join(f'<li><span>{r}</span><span></span></li>' for r in req) + f'</ul><div>{btn("#apply", "Apply for this role")}</div>') for t, d, loc, ty, s, req in JOBS])
