@@ -1,0 +1,6 @@
+# Files kept in GitHub but not published to the live Wix site.
+# `git archive` (used by the Wix deploy) and GitHub's zip download skip these.
+gen/            export-ignore
+README.md       export-ignore
+.github/        export-ignore
+.gitattributes  export-ignore

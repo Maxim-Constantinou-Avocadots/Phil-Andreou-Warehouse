@@ -1,0 +1,62 @@
+# Publishes the site to Wix Headless (site 8a0d282a-345c-4751-8c26-6b50355e9964)
+# on every push to main. The published file set is `git archive HEAD`, so
+# anything marked export-ignore in .gitattributes (gen/, README) stays out.
+#
+# Needs one repository secret, WIX_API_KEY: a key from
+# https://manage.wix.com/account/api-keys with access to this site, plus the
+# repository variable WIX_ACCOUNT_ID. Until the secret exists the job skips
+# and Claude publishes each change through the Wix connector instead.
+name: Deploy to Wix
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: wix-deploy
+  cancel-in-progress: false
+
+env:
+  WIX_SITE_ID: 8a0d282a-345c-4751-8c26-6b50355e9964
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for Wix credentials
+        id: creds
+        env:
+          WIX_API_KEY: ${{ secrets.WIX_API_KEY }}
+        run: |
+          if [ -z "$WIX_API_KEY" ]; then
+            echo "WIX_API_KEY is not set; skipping the Wix upload." >> "$GITHUB_STEP_SUMMARY"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.creds.outputs.ok == 'true'
+
+      - name: Package the site
+        if: steps.creds.outputs.ok == 'true'
+        run: |
+          git archive --format=zip -o site.zip HEAD
+          unzip -l site.zip | tail -1
+          unzip -l site.zip | grep -q ' index.html$'
+
+      - name: Upload to Wix
+        if: steps.creds.outputs.ok == 'true'
+        env:
+          WIX_API_KEY: ${{ secrets.WIX_API_KEY }}
+          WIX_ACCOUNT_ID: ${{ vars.WIX_ACCOUNT_ID }}
+        run: |
+          status=$(curl -sS -o response.json -w '%{http_code}' -X POST \
+            "https://www.wixapis.com/headless-business-setup/v1/headless-business/${WIX_SITE_ID}/drop?campaign=mcp&agent=github-actions/ci/unknown" \
+            -H "Authorization: ${WIX_API_KEY}" \
+            -H "wix-account-id: ${WIX_ACCOUNT_ID}" \
+            -F "files=@site.zip;filename=site.zip")
+          cat response.json; echo
+          test "$status" = "200"
+          echo "Live: $(jq -r .siteUrl response.json)" >> "$GITHUB_STEP_SUMMARY"
