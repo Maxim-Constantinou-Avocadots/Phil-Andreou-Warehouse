@@ -7,8 +7,10 @@ Static multi-page site for Phil Andreou Warehouse & Shelving Solution Providers.
 
 ## Publishing to Wix
 
-The live site is a Wix Headless site (ID `8a0d282a-345c-4751-8c26-6b50355e9964`, linked in `wix.config.json`). The flow is: change the code here, push to `main`, and GitHub Actions publishes it to Wix.
+The live site is a Wix Headless site (ID `8a0d282a-345c-4751-8c26-6b50355e9964`, linked in `wix.config.json`): https://phil-andreou-warehou-avocadots-1409.wix-site-host.com
 
-- What gets published is `git archive HEAD`: everything in the repo except the paths marked `export-ignore` in `.gitattributes` (`gen/`, this README, `.github/`, `wix.config.json`).
-- `.github/workflows/deploy-wix.yml` unpacks that into `dist/` and runs `wix release` with the Wix CLI on every push to `main` (or by hand from the Actions tab). It needs the repository secret `WIX_API_KEY`, a key from the Wix API Keys Manager with access to this site; without it the job skips.
-- A release can hold at most 5,000 static files.
+The flow is Claude -> GitHub -> Wix. Every change is committed and pushed to `main` first, then Claude publishes `main` to Wix through the Wix connector. No API keys are stored anywhere.
+
+- Wix imports GitHub's zip of `main`, so what goes live is exactly what is on `main`.
+- Paths marked `export-ignore` in `.gitattributes` (`gen/`, this README, `.github/`, `wix.config.json`) are left out of that zip and never published.
+- Each publish replaces the whole site, so a file deleted here disappears from Wix too. Wix's limit is 20 MiB for all files together.
