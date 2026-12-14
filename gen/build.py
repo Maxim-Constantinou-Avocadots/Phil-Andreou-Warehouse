@@ -154,11 +154,11 @@ page('services.html', 'Services', 'Services of a warehouse storage company in Cy
 <section class="sec tight"><div class="wrap"><div class="flt" style="margin-bottom:20px">{''.join(f'<a class="btn b-ln np" style="height:44px;font-size:15px" href="#{s}">{t}</a>' for s, t, *_ in SERVICES)}</div>{svc}</div></section>''')
 
 # ---------- projects
-pl = ''.join(f'<li><h3>{t}</h3><span data-h="System">{n}</span><span data-h="Sector">{sec}</span><span data-h="Location">{loc}</span></li>' for t, k, n, sec, loc, im, w in PROJECTS)
+pl = ''.join(f'<li data-img="{img(im)}"><img class="pth" src="{img(im)}" alt="{E(t)}" loading="lazy"><h3>{t}</h3><span data-h="System">{n}</span><span data-h="Sector">{sec}</span><span data-h="Location">{loc}</span></li>' for t, k, n, sec, loc, im, w in PROJECTS)
 page('projects.html', 'Projects', 'Warehouse racking, mezzanine, shelving and cantilever projects installed for clients across Cyprus.', 'projects.html',
  phero([(None, 'Projects')], ['Built across', 'Cyprus<span class="r">.</span>'], 'Distribution centres, cold stores, merchants and stock rooms. A selection of the systems we have surveyed, supplied and installed for our clients.', btn('#form', 'Start your project') + telbtn()) +
  f'''<section class="sec tight"><div class="wrap"><div class="plh" aria-hidden="true"><span>Project</span><span>System</span><span>Sector</span><span>Location</span></div>
-<ul class="plist" data-rv>{pl}</ul><p class="pnote">Sample projects for layout. Replace with real client work before launch.</p></div></section>''')
+<ul class="plist" id="plist" data-rv>{pl}</ul><div class="pprev" id="pprev" aria-hidden="true"><img src="{img('aisle')}" alt=""></div><p class="pnote">Sample projects for layout. Replace with real client work before launch.</p></div></section>''')
 
 # ---------- news
 f0 = POSTS[0]

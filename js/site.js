@@ -117,4 +117,13 @@ if(ef){
   $$('#eform fieldset').forEach(f=>f.classList.toggle('on',false));$('#enav').style.display='none';
   $('#eT').textContent=`Thanks, ${nm.split(' ')[0]}.`;const d=$('#eDone');d.classList.add('on');d.focus()});
 }
+/* projects list hover preview */
+const pl=$('#plist'),pv=$('#pprev');
+if(pl&&pv&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const im=pv.querySelector('img');let x=0,y=0,tx=0,ty=0,raf=0;
+ const loop=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;pv.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;raf=Math.abs(tx-x)+Math.abs(ty-y)>.3?requestAnimationFrame(loop):0};
+ pl.addEventListener('mousemove',e=>{tx=e.clientX+40;ty=e.clientY;if(!pv.classList.contains('on')){x=tx;y=ty}if(!raf)raf=requestAnimationFrame(loop)});
+ $$('#plist li').forEach(li=>li.addEventListener('mouseenter',()=>{if(im.getAttribute('src')!==li.dataset.img)im.src=li.dataset.img;pv.classList.add('on')}));
+ pl.addEventListener('mouseleave',()=>pv.classList.toggle('on',false));
+}
 }
