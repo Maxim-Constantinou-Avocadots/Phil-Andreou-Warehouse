@@ -47,7 +47,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--disp);font-stretch:68%;font-weight:500;li
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:90;color:#fff;background:var(--g);transition:transform .7s var(--e)}
-.nav .wrap{display:flex;align-items:center;gap:32px;height:76px}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:76px;max-width:2200px}
 .nav.hide{transform:translateY(-100%)}
 .logo{display:flex;align-items:center;gap:10px;flex:none}
 .logo svg{width:22px;height:24px}
